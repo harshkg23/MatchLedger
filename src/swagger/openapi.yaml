@@ -1,0 +1,229 @@
+openapi: 3.0.3
+info:
+  title: Three-Way Match Engine API
+  description: |
+    Backend service that uploads PO, GRN, and Invoice PDFs, extracts structured
+    data via Gemini, and performs item-level three-way matching.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000/api
+    description: Local development
+
+tags:
+  - name: Documents
+    description: Upload and retrieve parsed documents
+  - name: Match
+    description: Three-way match results
+
+paths:
+  /documents/upload:
+    post:
+      tags: [Documents]
+      summary: Upload a PO, GRN, or Invoice PDF
+      description: |
+        Uploads the PDF, parses it with Gemini, stores the result, and
+        immediately triggers or updates the three-way match for the linked PO number.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, documentType]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: PDF file to upload
+                documentType:
+                  type: string
+                  enum: [po, grn, invoice]
+                  description: Type of document being uploaded
+      responses:
+        '201':
+          description: Document uploaded, parsed, and match updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadResponse'
+        '400':
+          description: Missing file or invalid documentType
+        '409':
+          description: Duplicate PO — a PO already exists for this poNumber
+        '422':
+          description: Gemini parsing failed or poNumber could not be extracted
+
+  /documents/{id}:
+    get:
+      tags: [Documents]
+      summary: Get a parsed document by its MongoDB ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: MongoDB ObjectId of the document
+      responses:
+        '200':
+          description: Parsed document
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        '404':
+          description: Document not found
+
+  /match/{poNumber}:
+    get:
+      tags: [Match]
+      summary: Get three-way match result for a PO number
+      description: |
+        Returns the latest computed match status plus all linked documents.
+        If no result is cached, it is computed on the fly.
+      parameters:
+        - name: poNumber
+          in: path
+          required: true
+          schema:
+            type: string
+          example: CI4PO05788
+      responses:
+        '200':
+          description: Match result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchResponse'
+        '404':
+          description: No documents found for this PO number
+
+components:
+  schemas:
+    UploadResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        document:
+          type: object
+          properties:
+            id:
+              type: string
+            documentType:
+              type: string
+            poNumber:
+              type: string
+            originalFileName:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+        parsedData:
+          type: object
+          description: Raw structured JSON extracted by Gemini
+        matchStatus:
+          type: object
+          properties:
+            status:
+              type: string
+              enum: [matched, partially_matched, mismatch, insufficient_documents]
+            reasons:
+              type: array
+              items:
+                $ref: '#/components/schemas/Reason'
+
+    DocumentResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        document:
+          type: object
+          properties:
+            _id:
+              type: string
+            documentType:
+              type: string
+            poNumber:
+              type: string
+            originalFileName:
+              type: string
+            parsedData:
+              type: object
+            parsingStatus:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+
+    MatchResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        poNumber:
+          type: string
+        matchResult:
+          type: object
+          properties:
+            status:
+              type: string
+              enum: [matched, partially_matched, mismatch, insufficient_documents]
+            reasons:
+              type: array
+              items:
+                $ref: '#/components/schemas/Reason'
+            itemResults:
+              type: array
+              items:
+                $ref: '#/components/schemas/ItemResult'
+            documentSummary:
+              type: object
+            lastUpdated:
+              type: string
+              format: date-time
+        documents:
+          type: array
+          items:
+            type: object
+
+    Reason:
+      type: object
+      properties:
+        code:
+          type: string
+          enum:
+            - grn_qty_exceeds_po_qty
+            - invoice_qty_exceeds_po_qty
+            - invoice_qty_exceeds_grn_qty
+            - invoice_date_after_po_date
+            - item_missing_in_po
+            - duplicate_po
+            - missing_po
+            - missing_grn
+            - missing_invoice
+        detail:
+          type: string
+
+    ItemResult:
+      type: object
+      properties:
+        itemCode:
+          type: string
+        description:
+          type: string
+        poQty:
+          type: number
+        totalGrnQty:
+          type: number
+        totalInvoiceQty:
+          type: number
+        status:
+          type: string
+          enum: [matched, partially_matched, mismatch, item_missing_in_po]
+        issues:
+          type: array
+          items:
+            type: string

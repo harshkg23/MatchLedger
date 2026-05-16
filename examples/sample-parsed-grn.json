@@ -1,0 +1,77 @@
+{
+  "grnNumber": "CI4000020234",
+  "poNumber": "CI4PO05788",
+  "grnDate": "2026-03-24",
+  "vendorName": "M/s AFP",
+  "vendorAddress": "GALA NO 5/17 AB, Mumbai, Maharashtra, India-400072",
+  "inboundNumber": "CI4000020359",
+  "invoiceReference": "IN25MH2504251",
+  "items": [
+    {
+      "itemCode": "11423",
+      "description": "Spicy Veg Momos 24.0 Pieces",
+      "expectedQuantity": 50,
+      "receivedQuantity": 50,
+      "unitPrice": 220.76,
+      "taxableValue": 11038.10,
+      "totalAmount": 11590.01
+    },
+    {
+      "itemCode": "11797",
+      "description": "Meatigo Hot Wings 250.0 g",
+      "expectedQuantity": 75,
+      "receivedQuantity": 75,
+      "unitPrice": 126.67,
+      "taxableValue": 9500.03,
+      "totalAmount": 9975.03
+    },
+    {
+      "itemCode": "18003",
+      "description": "Meatigo Chicken Curry Cut Skinless Frozen 450.0 g",
+      "expectedQuantity": 120,
+      "receivedQuantity": 30,
+      "unitPrice": 141.14,
+      "taxableValue": 4234.29,
+      "totalAmount": 4446.00
+    },
+    {
+      "itemCode": "18004",
+      "description": "Meatigo Chicken Boneless Breast Frozen 450.0 g",
+      "expectedQuantity": 540,
+      "receivedQuantity": 30,
+      "unitPrice": 199.05,
+      "taxableValue": 5971.44,
+      "totalAmount": 6270.01
+    },
+    {
+      "itemCode": "33390",
+      "description": "Seekh Kebab 500.0 g",
+      "expectedQuantity": 272,
+      "receivedQuantity": 272,
+      "unitPrice": 228.00,
+      "taxableValue": 62016.00,
+      "totalAmount": 65116.80
+    },
+    {
+      "itemCode": "398656",
+      "description": "Meatigo Chicken Drumsticks 450.0 g",
+      "expectedQuantity": 270,
+      "receivedQuantity": 270,
+      "unitPrice": 188.19,
+      "taxableValue": 50811.30,
+      "totalAmount": 53351.87
+    },
+    {
+      "itemCode": "432518",
+      "description": "Meatigo Chicken Kheema 450.0 g",
+      "expectedQuantity": 360,
+      "receivedQuantity": 360,
+      "unitPrice": 199.05,
+      "taxableValue": 71657.28,
+      "totalAmount": 75240.14
+    }
+  ],
+  "totalExpectedQty": 5345,
+  "totalReceivedQty": 4705,
+  "grandTotal": 780426.40
+}

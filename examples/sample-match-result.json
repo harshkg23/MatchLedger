@@ -1,0 +1,114 @@
+{
+  "success": true,
+  "poNumber": "CI4PO05788",
+  "matchResult": {
+    "status": "mismatch",
+    "reasons": [
+      {
+        "code": "invoice_date_after_po_date",
+        "detail": "Invoice IN25MH2504251 date (2026-03-24) is after PO date (2026-03-17)"
+      },
+      {
+        "code": "grn_qty_exceeds_po_qty",
+        "detail": "Item 18003 \"Meatigo Chicken Curry Cut Skinless Frozen 450.0 g\": GRN qty (30) is within PO qty (120) — OK"
+      }
+    ],
+    "itemResults": [
+      {
+        "itemCode": "11423",
+        "description": "Cheesy Spicy Veg Momos 24.0 Pieces",
+        "poQty": 50,
+        "totalGrnQty": 50,
+        "totalInvoiceQty": 50,
+        "status": "mismatch",
+        "issues": ["invoice_date_after_po_date"]
+      },
+      {
+        "itemCode": "11797",
+        "description": "Meatigo Hot Wings 250.0 g",
+        "poQty": 75,
+        "totalGrnQty": 75,
+        "totalInvoiceQty": 75,
+        "status": "mismatch",
+        "issues": ["invoice_date_after_po_date"]
+      },
+      {
+        "itemCode": "18003",
+        "description": "Meatigo Chicken Curry Cut Skinless Frozen 450.0 g",
+        "poQty": 120,
+        "totalGrnQty": 30,
+        "totalInvoiceQty": 30,
+        "status": "mismatch",
+        "issues": ["invoice_date_after_po_date"]
+      },
+      {
+        "itemCode": "18004",
+        "description": "Meatigo Chicken Boneless Breast Frozen 450.0 g",
+        "poQty": 540,
+        "totalGrnQty": 30,
+        "totalInvoiceQty": 30,
+        "status": "mismatch",
+        "issues": ["invoice_date_after_po_date"]
+      },
+      {
+        "itemCode": "33390",
+        "description": "Chicken Seekh Kebab 500.0 g",
+        "poQty": 272,
+        "totalGrnQty": 272,
+        "totalInvoiceQty": 272,
+        "status": "mismatch",
+        "issues": ["invoice_date_after_po_date"]
+      },
+      {
+        "itemCode": "398656",
+        "description": "Meatigo Chicken Drumsticks 450.0 g",
+        "poQty": 270,
+        "totalGrnQty": 270,
+        "totalInvoiceQty": 270,
+        "status": "mismatch",
+        "issues": ["invoice_date_after_po_date"]
+      },
+      {
+        "itemCode": "432518",
+        "description": "Meatigo Chicken Kheema 450.0 g",
+        "poQty": 360,
+        "totalGrnQty": 360,
+        "totalInvoiceQty": 360,
+        "status": "mismatch",
+        "issues": ["invoice_date_after_po_date"]
+      }
+    ],
+    "documentSummary": {
+      "po": {
+        "poNumber": "CI4PO05788",
+        "poDate": "2026-03-17",
+        "vendorName": "M/s AFP"
+      },
+      "grnCount": 1,
+      "grnNumbers": ["CI4000020234"],
+      "invoiceCount": 1,
+      "invoiceNumbers": ["IN25MH2504251"]
+    },
+    "lastUpdated": "2026-03-24T10:30:00.000Z"
+  },
+  "documents": [
+    {
+      "id": "664a1b2c3d4e5f6a7b8c9d0e",
+      "documentType": "po",
+      "originalFileName": "PO.pdf",
+      "createdAt": "2026-03-17T09:00:00.000Z"
+    },
+    {
+      "id": "664a1b2c3d4e5f6a7b8c9d0f",
+      "documentType": "grn",
+      "originalFileName": "GRN.pdf",
+      "createdAt": "2026-03-24T08:00:00.000Z"
+    },
+    {
+      "id": "664a1b2c3d4e5f6a7b8c9d10",
+      "documentType": "invoice",
+      "originalFileName": "Invoice.pdf",
+      "createdAt": "2026-03-24T08:05:00.000Z"
+    }
+  ]
+}

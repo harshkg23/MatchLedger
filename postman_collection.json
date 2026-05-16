@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "Three-Way Match Engine",
+    "description": "API collection for the PO/GRN/Invoice three-way match engine.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "poNumber",
+      "value": "CI4PO05788",
+      "type": "string"
+    },
+    {
+      "key": "documentId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Upload PO",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/PO.pdf",
+              "description": "Purchase Order PDF"
+            },
+            {
+              "key": "documentType",
+              "value": "po",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/documents/upload",
+          "host": ["{{baseUrl}}"],
+          "path": ["documents", "upload"]
+        },
+        "description": "Upload a Purchase Order PDF. Gemini parses it and matching is triggered automatically."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.document && json.document.id) {",
+              "  pm.collectionVariables.set('documentId', json.document.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Upload GRN",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/GRN.pdf",
+              "description": "Goods Receipt Note PDF"
+            },
+            {
+              "key": "documentType",
+              "value": "grn",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/documents/upload",
+          "host": ["{{baseUrl}}"],
+          "path": ["documents", "upload"]
+        },
+        "description": "Upload a GRN PDF. Can be uploaded before or after PO/Invoice."
+      }
+    },
+    {
+      "name": "3. Upload Invoice",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/Invoice.pdf",
+              "description": "Tax Invoice PDF"
+            },
+            {
+              "key": "documentType",
+              "value": "invoice",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/documents/upload",
+          "host": ["{{baseUrl}}"],
+          "path": ["documents", "upload"]
+        },
+        "description": "Upload an Invoice PDF. Can be uploaded before or after PO/GRN."
+      }
+    },
+    {
+      "name": "4. Get Parsed Document",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/documents/{{documentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["documents", "{{documentId}}"]
+        },
+        "description": "Retrieve the stored parsed JSON for a specific document by its MongoDB ID."
+      }
+    },
+    {
+      "name": "5. Get Match Result",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/match/{{poNumber}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["match", "{{poNumber}}"]
+        },
+        "description": "Get the latest three-way match result for a given PO number. Works even if only some documents have been uploaded (returns insufficient_documents status)."
+      }
+    },
+    {
+      "name": "6. Get Match Result (Before All Docs - shows insufficient_documents)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/match/CI4PO05788",
+          "host": ["{{baseUrl}}"],
+          "path": ["match", "CI4PO05788"]
+        },
+        "description": "Check match status when only the PO has been uploaded. Returns insufficient_documents with missing_grn and missing_invoice reasons."
+      }
+    }
+  ]
+}
